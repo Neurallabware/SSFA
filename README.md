@@ -149,33 +149,11 @@ The web UI accepts MP4/TIFF input, runs full SSFA inference, and exports:
 ./webapp/launch.sh 0
 ```
 
-## Fiji Plugin Packages
+## Fiji Plugin
 
-This repository ships local SSFA Fiji/DeepImageJ plugin bundles in `Plugin/`:
-- `Plugin/rmbg_plugin.zip`: background rejection model package
-- `Plugin/segmentation_plugin.zip`: segmentation model package
+SSFA also runs in Fiji through the DeepImageJ plugin, without Python: background removal (`rmbg_demo_plugin`) followed by segmentation (`segmentation_demo_plugin`). Preinstalled Fiji packages for Windows (CPU or NVIDIA GPU) and Linux (CPU), the two model packages and illustrated tutorials are available on [Dropbox](https://www.dropbox.com/scl/fo/zlwisxisfwa467n25rjcu/AI9AD8xn7Kbu4GUO0y-AXls?rlkey=8zjmjoq6ug8iamqnj9d1mtpja&dl=0); they are not stored in this repository.
 
-If you clone this repository on a new machine, fetch plugin artifacts first:
-
-```bash
-git lfs install
-git lfs pull --include "Plugin/*.zip"
-```
-
-Install and run:
-
-```bash
-unzip Plugin/rmbg_plugin.zip -d Plugin/
-unzip Plugin/segmentation_plugin.zip -d Plugin/
-```
-
-In Fiji (with DeepImageJ installed):
-- Open `Plugins -> DeepImageJ -> Run`.
-- Select one plugin descriptor:
-  - `Plugin/rmbg_plugin/rdf.yaml`
-  - `Plugin/segmentation_plugin/rdf.yaml`
-
-Keep each extracted plugin folder intact because `rdf.yaml` references local assets (for example `General.jar` and `fiji.pt`) by relative path.
+See [Plugin/README.md](Plugin/README.md) for which file to download, installation, usage, tested versions, GPU setup and troubleshooting.
 
 ## Legacy Compatibility
 
@@ -200,4 +178,3 @@ For `task=infer_full`, default staged outputs are:
 
 - Input videos for the inference scripts should contain at least 128 frames for temporal patching.
 - Web UI runtime folders (`webapp/jobs/`, `webapp/jobs_full_test/`) are generated on demand and ignored by git.
-- Plugin zip artifacts are tracked with Git LFS.
